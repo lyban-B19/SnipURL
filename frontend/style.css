@@ -1,0 +1,505 @@
+/*
+  style.css — Visual design for the SnipURL shortener frontend.
+
+  Sections:
+    1. Design Tokens (CSS Custom Properties)
+    2. Reset / Base
+    3. Starfield Canvas & Nebula blobs
+    4. Layout (page wrapper, header)
+    5. Brand logo
+    6. Glass Card
+    7. Form elements (label, input, button)
+    8. Loading spinner
+    9. Error message
+   10. Result section
+   11. Stats section
+   12. Footer
+   13. Animations & keyframes
+   14. Responsive tweaks
+*/
+
+
+/* ═══════════════════════════════════════════════
+   1. DESIGN TOKENS
+   ═══════════════════════════════════════════════ */
+:root {
+  --bg:            #0d0b1e;                   /* near-black with a violet undertone */
+  --primary:       #433f8c;                   /* brand purple                       */
+  --primary-light: #6460c8;                   /* lighter shade for highlights        */
+  --primary-glow:  #433f8c55;                 /* transparent glow for box-shadows    */
+  --surface:       rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.09);
+  --border:        rgba(255, 255, 255, 0.10);
+  --text:          #e8e6ff;
+  --text-muted:    #8b87c0;
+  --error:         #f07070;
+  --success:       #6ed6a0;
+  --radius-card:   20px;
+  --radius-btn:    10px;
+  --radius-input:  10px;
+  --font:          'Inter', sans-serif;
+  --transition:    0.22s ease;
+}
+
+
+/* ═══════════════════════════════════════════════
+   2. RESET / BASE
+   ═══════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+
+/* ═══════════════════════════════════════════════
+   3. STARFIELD CANVAS & NEBULA BLOBS
+   ═══════════════════════════════════════════════ */
+#star-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nebula {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nebula-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, #6460c8, transparent 70%);
+  top: -150px;
+  left: -150px;
+}
+
+.nebula-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #433f8c, transparent 70%);
+  bottom: -100px;
+  right: -100px;
+}
+
+.nebula-3 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, #a08cff, transparent 70%);
+  top: 40%;
+  left: 55%;
+  opacity: 0.10;
+}
+
+
+/* ═══════════════════════════════════════════════
+   4. LAYOUT
+   ═══════════════════════════════════════════════ */
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 680px;
+  padding: 40px 24px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+header p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+
+/* ═══════════════════════════════════════════════
+   5. BRAND LOGO IMAGE
+   ═══════════════════════════════════════════════ */
+.brand-logo {
+  max-width: 280px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+
+/* ═══════════════════════════════════════════════
+   6. GLASS CARD
+   ═══════════════════════════════════════════════ */
+.card {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 36px 32px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+
+/* ═══════════════════════════════════════════════
+   7. FORM ELEMENTS
+   ═══════════════════════════════════════════════ */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label[for="long-url-input"] {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#long-url-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-input);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+#long-url-input::placeholder {
+  color: var(--text-muted);
+}
+
+#long-url-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px var(--primary-glow);
+}
+
+#shorten-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 0.97rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), opacity var(--transition);
+  box-shadow: 0 4px 20px var(--primary-glow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sweep effect on hover */
+#shorten-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.15) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+#shorten-btn:hover::after {
+  transform: translateX(100%);
+}
+
+#shorten-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--primary-glow);
+}
+
+#shorten-btn:active {
+  transform: translateY(0);
+}
+
+#shorten-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ═══════════════════════════════════════════════
+   8. LOADING SPINNER
+   ═══════════════════════════════════════════════ */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+
+/* ═══════════════════════════════════════════════
+   9. ERROR MESSAGE
+   ═══════════════════════════════════════════════ */
+#error-msg {
+  color: var(--error);
+  font-size: 0.85rem;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#error-msg[hidden] {
+  display: none;
+}
+
+
+/* ═══════════════════════════════════════════════
+   10. RESULT SECTION
+   ═══════════════════════════════════════════════ */
+#result-section {
+  width: 100%;
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+#result-section[hidden] {
+  display: none;
+}
+
+.result-card {
+  background: var(--surface);
+  border: 1px solid rgba(100, 96, 200, 0.30);
+  border-radius: var(--radius-card);
+  padding: 28px 28px 24px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 0 0 1px rgba(100, 96, 200, 0.1) inset,
+    0 8px 32px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.result-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.short-url-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#short-url-link {
+  flex: 1;
+  color: #c8c4ff;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-all;
+  transition: color var(--transition);
+}
+
+#short-url-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+#copy-btn {
+  padding: 8px 18px;
+  background: rgba(100, 96, 200, 0.18);
+  border: 1px solid rgba(100, 96, 200, 0.35);
+  border-radius: 8px;
+  color: #c8c4ff;
+  font-family: var(--font);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  white-space: nowrap;
+}
+
+#copy-btn:hover {
+  background: rgba(100, 96, 200, 0.35);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+#copy-btn.copied {
+  background: rgba(110, 214, 160, 0.18);
+  border-color: rgba(110, 214, 160, 0.35);
+  color: var(--success);
+}
+
+
+/* ═══════════════════════════════════════════════
+   11. STATS SECTION
+   ═══════════════════════════════════════════════ */
+#stats-section {
+  width: 100%;
+  animation: fadeInUp 0.35s ease forwards;
+}
+
+#stats-section[hidden] {
+  display: none;
+}
+
+.stats-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 24px 28px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.stats-card h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-item .stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.stat-item .stat-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.stat-item.highlight .stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-light);
+}
+
+
+/* ═══════════════════════════════════════════════
+   12. FOOTER
+   ═══════════════════════════════════════════════ */
+footer {
+  margin-top: auto;
+  padding: 24px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+footer a {
+  color: var(--primary-light);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+
+/* ═══════════════════════════════════════════════
+   13. ANIMATIONS & KEYFRAMES
+   ═══════════════════════════════════════════════ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ═══════════════════════════════════════════════
+   14. RESPONSIVE
+   ═══════════════════════════════════════════════ */
+@media (max-width: 520px) {
+  .brand-logo {
+    max-width: 220px;
+  }
+
+  .card,
+  .result-card,
+  .stats-card {
+    padding: 22px 18px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

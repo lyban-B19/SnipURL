@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="SnipURL — A simple, elegant URL shortener. Paste a long link, get a short one instantly." />
+  <title>SnipURL — URL Shortener</title>
+  <link rel="icon" href="assets/icon.png" type="image/png" />
+
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- Starfield canvas (drawn by script.js) -->
+  <canvas id="star-canvas"></canvas>
+
+  <!-- Nebula blobs for depth -->
+  <div class="nebula nebula-1"></div>
+  <div class="nebula nebula-2"></div>
+  <div class="nebula nebula-3"></div>
+
+  <div class="page-wrapper">
+
+    <!-- ── Header ── -->
+    <header>
+      <img src="assets/snipURL-logodesign.png" alt="SnipURL Logo" class="brand-logo" />
+      <p>Paste a long link, get a short one instantly.</p>
+    </header>
+
+    <!-- ── Shorten Card ── -->
+    <div class="card">
+      <div class="input-group">
+        <label for="long-url-input">Long URL</label>
+        <input
+          type="url"
+          id="long-url-input"
+          placeholder="https://your-very-long-url.com/goes/here"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <p id="error-msg" hidden>⚠️ <span id="error-text">Please enter a valid URL.</span></p>
+        <button id="shorten-btn">Shorten URL</button>
+      </div>
+    </div>
+
+    <!-- ── Result Card (hidden until API responds) ── -->
+    <section id="result-section" hidden>
+      <div class="result-card">
+        <span class="result-label">Your short link ✨</span>
+        <div class="short-url-row">
+          <a id="short-url-link" href="#" target="_blank" rel="noopener">—</a>
+          <button id="copy-btn">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Stats Card (hidden until populated) ── -->
+    <section id="stats-section" hidden>
+      <div class="stats-card">
+        <h2>Link Stats</h2>
+        <div class="stats-grid">
+          <div class="stat-item highlight">
+            <span class="stat-label">Total Visits</span>
+            <span class="stat-value" id="stat-visits">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Short Code</span>
+            <span class="stat-value" id="stat-code">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Original URL</span>
+            <span class="stat-value" id="stat-original">—</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Created At</span>
+            <span class="stat-value" id="stat-created">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-wrapper -->
+
+  <footer>
+    Built by Laayba &mdash; <a href="https://github.com" target="_blank">View on GitHub</a>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
